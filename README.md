@@ -19,9 +19,9 @@ Touch controls appear on touchscreens. Best times and sound preferences are stor
 
 ## Development
 
-- [engine/race.cpp](engine/race.cpp) contains the fixed 120 Hz C++ simulation, rival AI, collision handling, track definitions and perspective projection.
-- [engine.js](engine.js) embeds the compiled WebAssembly so opening the game from disk works without a server. [race.js](race.js) describes its shared memory layout.
-- [graphics.js](graphics.js) draws the scenery and cars with Canvas 2D. [audio.js](audio.js) synthesizes the soundtrack and sound effects. [game.js](game.js) handles input, timing and menus.
+- [engine/race.cpp](engine/race.cpp) coordinates the 120 Hz C++ simulation. Vehicle dynamics, rivals, collisions, tracks and projection have separate source files in the same folder. [tracks/catalog.js](tracks/catalog.js) contains the layouts.
+- [engine/engine.js](engine/engine.js) embeds the compiled WebAssembly so opening the game from disk works without a server. [engine/bridge.js](engine/bridge.js) describes its shared memory layout.
+- [The renderer](renderer/main.js) draws the scenery and cars with Canvas 2D. [audio/sound.js](audio/sound.js) synthesizes the soundtrack and sound effects. [game/main.js](game/main.js) handles input, timing and menus.
 - [assets/artwork.md](assets/artwork.md) records the source of the title illustration. The logo, pixel font, in-game art and music are original to this project.
 
 After changing C++, run `./build.sh` with Zig 0.14.1 on your path or set `ZIG` to the compiler executable. Reload the page. Node.js is only needed for `node tests/race.cjs`, which checks controls, complete races, pad pickups, projection and repeatability.

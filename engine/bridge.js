@@ -5,7 +5,10 @@ const Race=Object.freeze({
  clock:8, place:9, lap:10, done:11, length:12, heading:13, curve:14,
  brake:15, warning:16, lapTime:17, bestLap:18, drift:19, cars:20, charge:48,
  reset(track){
-  const ptr=Engine.reset(track);
+  const {sectors,level}=Tracks[track];
+  if(!sectors.length || sectors.length>128 || sectors.some(([len])=>!Number.isInteger(len) || len<1) || sectors.reduce((n,a)=>n+a[0],0)>4096)throw Error("Invalid track length");
+  new Float32Array(Engine.memory.buffer,Engine.courseBuffer(),sectors.length*3).set(sectors.flat());
+  const ptr=Engine.reset(sectors.length,level);
   return new Float32Array(Engine.memory.buffer,ptr,49);
  }
 });

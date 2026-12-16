@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const source=file=>fs.readFileSync(require.resolve('../'+file),'utf8');
-const {Engine,Race}=vm.runInThisContext(source('engine.js')+'\n'+source('race.js')+'\n;({Engine,Race})');
+const {Engine,Race}=vm.runInThisContext(source('tracks/catalog.js')+'\n'+source('engine/engine.js')+'\n'+source('engine/bridge.js')+'\n;({Engine,Race})');
 const left=1,right=2,gas=4,brake=8,nitro=16;
 function ticks(mask,n){for(let i=0;i<n;i++)Engine.step(mask)}
 const state=Race.reset(0);

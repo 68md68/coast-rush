@@ -1,0 +1,13 @@
+#include "race.h"
+
+void resolveContact(Car& car,float previous,float gap){
+  if(absf(gap)<4.4f&&absf(car.x-s.x)<.36f&&cool<=0){
+   float side=s.x<car.x?-1:1;
+   if(gap>=0 && previous>=0 && s.speed>car.speed){
+    s.speed*=s.boost?.91f:.75f;s.hit=1;cool=.68f;
+    s.x=clamp(s.x+side*.115f,-1.09f,1.09f);
+   }
+   car.x=clamp(car.x-side*.32f,-.88f,.88f);
+  }
+  if(previous>=0&&gap<0 && cool<=0)s.nitro=clamp(s.nitro+.12f,0,1);
+}

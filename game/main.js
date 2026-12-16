@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const tracks=['Sunset Bay','Red Ridge','Neon City'];
+const tracks=Tracks.map(t=>t.name);
 let state='menu',track=0,s,held=new Set(),pressed=new Map(),count,accum=0,stamp=0;
 let message='',until=0,muted=false;
 const keys={ArrowLeft:1,KeyA:1,ArrowRight:2,KeyD:2,ArrowUp:4,KeyW:4,ArrowDown:8,KeyS:8,Space:16,ShiftLeft:16,ShiftRight:16};
@@ -13,7 +13,7 @@ function timer(seconds){
 }
 function label(id,str){const node=$(id);if(node.textContent!==String(str))node.textContent=str}
 function choose(next,beep=true){
- track=(next+3)%3;
+ track=(next+tracks.length)%tracks.length;
  label('trackName',tracks[track]);
  let best=Number(stored(track));label('record',best?timer(best):'--:--.--');
  if(beep)Sound.tone(330+track*110);
@@ -45,7 +45,7 @@ function controls(){
 }
 function circuits(){
  Sound.init();Sound.tone(610);
- dialog('Select track','',tracks.map((title,i)=>[title+' / '+['Easy','Medium','Hard'][i],()=>{choose(i);close()},'secondary'+(track===i?' selected':'')]));
+ dialog('Select track','',tracks.map((title,i)=>[title+' / '+Tracks[i].difficulty,()=>{choose(i);close()},'secondary'+(track===i?' selected':'')]));
 }
 function home(){
  close();clear();Sound.quiet();state='menu';
