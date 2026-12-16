@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 274 137">
+ <defs>
+  <linearGradient id="sun" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".09" stop-color="#fffde1"/><stop offset=".44" stop-color="#fff599"/><stop offset=".45" stop-color="#ffdf4d"/><stop offset=".67" stop-color="#ffb226"/><stop offset=".88" stop-color="#ff8124"/><stop offset="1" stop-color="#ff5316"/>
+  </linearGradient>
+  <linearGradient id="rush" x2="0" y2="1">
+   <stop stop-color="#fff5c3"/><stop offset=".1" stop-color="#ffad86"/><stop offset=".4" stop-color="#ff737f"/><stop offset=".42" stop-color="#ff4267"/><stop offset=".75" stop-color="#ff174d"/><stop offset="1" stop-color="#f30982"/>
+  </linearGradient>
+  <path id="coast" fill-rule="evenodd" d="M8 0H40V12H15V35H40V47H8V44H4V40H0V7H4V3H8Z
+    M51 0H77V3H81V7H85V40H81V44H77V47H51V44H47V40H43V7H47V3H51Z M58 12V35H70V12Z
+    M96 0H122V3H126V7H130V47H115V33H103V47H88V7H92V3H96Z M103 12V22H115V12Z
+    M141 0H174V12H148V18H167V21H171V24H175V40H171V44H167V47H133V35H160V29H141V26H137V23H133V7H137V3H141Z
+    M177 0H219V12H205V47H190V12H177Z"/>
+  <path id="fast" fill-rule="evenodd" d="M0 0H44V3H48V7H52V26H48V30H43V34H47V39H51V45H55V55H35V48H31V42H27V36H18V55H0Z M18 13V23H34V13Z
+   M56 0H74V40H90V0H108V47H104V51H100V55H64V51H60V47H56Z
+   M120 0H163V14H130V21H156V24H160V28H164V47H160V51H156V55H112V41H146V34H120V31H116V27H112V8H116V4H120Z
+   M168 0H186V20H202V0H220V55H202V35H186V55H168Z"/>
+  <g id="words"><use xlink:href="#coast"/><use xlink:href="#fast" y="52"/></g>
+  <path id="star" d="M-10 0H-4V-1H-2V-3H-1V-9H1V-3H2V-1H4V0H10V1H4V2H2V4H1V10H-1V4H-2V2H-4V1H-10Z"/>
+ </defs>
+ <g transform="translate(43,10) skewX(-14)">
+  <path fill="#ff3874" d="M-26 14H-3V19H-26ZM-19 23H0V26H-19ZM-18 65H-1V71H-18ZM-12 75H0V79H-12ZM219 77H243V83H219ZM219 87H236V91H219ZM219 95H229V98H219Z"/>
+  <use xlink:href="#words" y="8" stroke="#12072a" stroke-width="12"/>
+  <use xlink:href="#words" y="7" stroke="#732079" stroke-width="7"/>
+  <use xlink:href="#words" y="4" stroke="#340e50" stroke-width="7"/>
+  <use xlink:href="#words" stroke="#150728" stroke-width="8"/>
+  <use xlink:href="#coast" y="2" fill="#bd3021"/>
+  <use xlink:href="#coast" fill="url(#sun)"/>
+  <use xlink:href="#fast" y="54" fill="#a90052"/>
+  <use xlink:href="#fast" y="52" fill="url(#rush)"/>
+  <path stroke="#fffacc" stroke-width="1.5" d="M8 1H40M51 1H77M96 1H122M141 1H174M177 1H219M1 53H44M56 53H74M90 53H108M120 53H163M168 53H186M202 53H220"/>
+  <path stroke="#ffb553" stroke-width="1.5" d="M8 45H40M51 45H77M88 45H103M115 45H130M133 45H167M190 45H205"/>
+  <path stroke="#ff70b8" stroke-width="1.5" d="M0 105H18M35 105H55M64 105H100M112 105H156M168 105H186M202 105H220"/>
+ </g>
+ <g fill="#fff"><use xlink:href="#star" x="59" y="10"/><use xlink:href="#star" x="235" y="62"/><use xlink:href="#star" x="35" y="117"/></g>
+</svg>
