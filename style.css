@@ -106,3 +106,22 @@ p{font:600 1.08em/1.5 system-ui,sans-serif;text-transform:none;color:#ebdfff}
  #touch button{font-size:1em}
 }
 #notice{top:24%}
+#pace{gap:.65em}
+#pace svg{width:1em}
+#paceName{color:var(--gold)}
+#pace[aria-pressed=true] #paceName{color:#ff82ac}
+#guide{position:absolute;top:13%;left:54%;translate:-50% 0;font-size:.97em;display:flex;align-items:center;color:#fff4ea;white-space:nowrap;background:#180f31ed;border:2px solid var(--tone);box-shadow:0 .25em #100c24;text-shadow:none;--tone:#ffda4a}
+#guide.danger{--tone:#ff5674}
+#guide.good{--tone:#66ffcc}
+#cue{color:#130e2f;background:var(--tone);padding:.55em .75em}
+#target{padding:0 .83em}
+#panel.results h2{margin-bottom:.55em}
+#panel.results .row{padding:.42em 0}
+#panel.circuits small{font-size:.64em}
+@media (max-aspect-ratio:6/5){
+ #guide{left:50%;top:23%;font-size:1.04em}
+ #notice{top:30%}
+ #pace{gap:.33em}
+ footer{font-size:min(2.12vw,1.62vh)}
+ #callout{top:39%}
+}

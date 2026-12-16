@@ -31,6 +31,7 @@ cross(575,0);
 assert.equal(s[Race.shield],1);
 s[Race.cars]=s[Race.distance]+2;
 s[Race.cars+1]=0;
+s[Race.cars+2]=35; // Approach a slower car from behind.
 Engine.step(4);
 assert.equal(s[Race.shield],0);
 assert.equal(s[Race.hits],0);

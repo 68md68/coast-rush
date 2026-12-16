@@ -8,7 +8,7 @@ void resolveContact(Car& car,float previous,float gap){
      s.shield=0;
      cool=1.5f;
     }else{
-     s.speed*=s.boost?.91f:.75f;s.hit=1;cool=.68f;
+     s.speed*=1-(s.boost?.09f:.25f)*tuning.damage;s.hit=1;cool=.68f;
      s.hits++;
      s.x=clamp(s.x+side*.115f,-1.09f,1.09f);
     }

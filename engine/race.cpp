@@ -1,12 +1,16 @@
 #include "race.h"
 
 State s;
+float rivalLift[grid];
+int pace;
 Setup vehicle;
 float cool,lapStart,refill;
 bool locked;
 int ticks,lastPad;
 extern "C" {
-State* reset(int count,int difficulty,int variant,int padSide,float topSpeed,float grip,float tank){
+State* reset(int count,int difficulty,int variant,int padSide,float topSpeed,float grip,float tank,int pro){
+ pace=pro;
+ for(float &v:rivalLift)v=0;
  loadTrack(count,difficulty,padSide);
  placeItems(variant);
  vehicle={topSpeed,grip,tank};
@@ -23,6 +27,7 @@ void step(int keys){
  int before=int(s.distance);
  int z=wrap(before);
  float dz=movePlayer(keys,z);
+ jump(before);
  collectItems(before);
  moveOpponents(dz);
  if(s.distance>=s.lap*length){

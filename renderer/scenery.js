@@ -113,7 +113,17 @@ const Scenery=(()=>{
    }
    c.textAlign='center';c.font='20px Arcade,monospace';c.fillStyle='#ffdc5d';c.fillText('COAST RUSH',177,27);
   });
-  return {tree,signs,lamp,tower,rock,arch,extra:theme>=3?Biomes.prop(theme):null};
+  const ramp=bitmap(68,86,c=>{
+   rect(28,38,10,48,'#150c2c');rect(31,38,3,44,'#76476e');
+   rect(0,0,68,43,'#160d2b');rect(3,3,62,37,'#ffb229');rect(6,6,56,31,'#4e1834');
+   poly('#ffda47',12,24,34,10,56,24,56,32,34,19,12,32);
+  });
+  const pennants=['#ff496e','#65f7ff','#ffd64e'].map(tint=>bitmap(30,100,()=>{
+   rect(2,0,4,100,'#23122c');rect(2,0,1,100,'#fff2c2');
+   poly(tint,6,0,29,9,29,66,6,76);
+   for(let y=14;y<54;y+=13)poly('#281139',9,y,25,y+8,25,y+14,9,y+6);
+  }));
+  return {tree,signs,lamp,tower,rock,arch,ramp,pennants,extra:theme>=3?Biomes.prop(theme):null};
  }
  function scenery(s,center,t,view){
   const {rows,H,W,theme,props,cars}=view,c=Pixels.screen;
@@ -122,6 +132,11 @@ const Scenery=(()=>{
    let i=(d+4)*5,x=center+H*rows[i],y=H*rows[i+1],w=H*rows[i+2],z=origin+d;
    if(y>H*1.5)continue;
    let b=H*rows[i-4],a=center+H*rows[i-5],v=H*rows[i-3];
+   const crest=view.clip[d+4];
+   if(y-w*3>crest)continue;
+   const hidden=y>crest+.5;
+   if(hidden){c.save();c.beginPath();c.rect(0,0,W,crest);c.clip()}
+   const lip=view.ramps[(z+s[Race.length])%s[Race.length]];
    for(let side of [-1,1]){
     let pos=x+w*1.15*side,next=a+v*1.15*side;
     if((pos<-w*1.7||pos>W+w*1.7)&&d>1)continue;
@@ -138,6 +153,11 @@ const Scenery=(()=>{
     function rail(h,l,col){poly(col,pos,y-w*h,next,b-v*h,next,b-v*l+1,pos,y-w*l+1)}
     rail(.152,.078,'#170f32');rail(.154,.136,theme===2?'#68efff':'#ffb780');rail(.124,.107,z%4===0?'#fff5b1':'#a44a8c');
     if(z%5===0)rect(pos-w*.026,y-w*.178,w*.052,w*.034,'#ff3351');
+    if(lip===-42||lip===-20||lip===0)sprite(props.ramp,pos,y,w*.39);
+    if((z%310+310)%310<42 && z%10===0 && lip===-1000){
+     const banner=props.pennants[abs(z/10)%3];
+     sprite(banner,x+side*w*1.29,y,w*.29);
+    }
     // Reflective chevrons face the upcoming turn.
     let j=i+20;
     if(z%12===0&&d>4){
@@ -154,9 +174,11 @@ const Scenery=(()=>{
     let f=s[n]-z;
     let xx=x+f*(center+H*rows[i+5]-x),ww=w+f*(H*rows[i+7]-w),yy=y+f*(H*rows[i+6]-y);
     xx+=s[n+1]*ww;
+    const height=s[Race.rivalHeight+s[n+3]];
     rect(xx-.232*ww,yy-.05*ww,.464*ww,.058*ww,'#100923c9');
-    sprite(cars[s[n+3]],xx,yy,.445*ww);
+    sprite(cars[s[n+3]],xx,yy-height*ww/7.6,.445*ww);
    }
+   if(hidden)c.restore();
   }
  }
  return {backdrop,makeProps,draw:scenery};

@@ -12,7 +12,8 @@ const Road=(()=>{
   for(let i=1820;i>=5;i-=5){
    let y=round(H*rows[i+1]),x=center+rows[i]*H,w=rows[i+2]*H;
    let b=round(H*rows[i-4]),a=center+rows[i-5]*H,v=rows[i-3]*H,z=rows[i+3];
-   if(y>H||y>=b)continue;
+   if(y>H||y>=b||y>=view.clip[i/5])continue;
+   b=min(b,view.clip[i/5]);
    if(style?.ground)rect(0,y,W,b-y+1,style.ground[(z>>3)&1]);
    else if(theme===1 || (!style && z%560>335))rect(0,y,W,b-y+1,theme===1?(z&8?'#d16151':'#e07252'):(z&8?'#442059':'#49245b'));
    const section=(l,r,col)=>poly(col,x+w*l,y,x+w*r,y,a+v*r,b+1,a+v*l,b+1);
@@ -34,6 +35,21 @@ const Road=(()=>{
     if(z%5===0)section(side*.58,side*.585,'#fff2d526');
     if(z%4===0) section(side*1.04,side*1.11,'#eb79ad');
    }
+   // Amber chevrons lead up the ramp. The striped green box is the landing lane.
+   const lip=view.ramps[(z+s[Race.length])%s[Race.length]];
+   if(lip>=-44 && lip<=0){
+    section(-.94,.94,lip>-18?'#a23b38':'#59304a');
+    for(let side of [-1,1]){
+     section(side*.86,side*.95,lip&2?'#ff8b23':'#fff18b');
+     const point=abs(lip%8)/8;
+     section(side*point*.6,side*(point*.6+.22),'#ffd140');
+    }
+    if(lip===0)section(-.95,.95,'#fffbbb');
+   }else if(lip>=18 && lip<164){
+    section(-.34,.34,'#1ad9ae42');
+    if(lip%8<5)for(let side of [-1,1])section(side*.316,side*.35,'#70ffcf');
+    if(lip%24<2)section(-.31,.31,'#70ffcf');
+   }
    let pad=rows[i+4];
    if(pad){
     section(pad-.22,pad+.22,'#1579bc');
@@ -50,7 +66,8 @@ const Road=(()=>{
    last=y;
   }
   // Fade the far ribbon into atmospheric haze.
-  if(last>0)rect(0,H*.39,W,H*.115,gradient(H*.39,H*.505,'#ff82a000',theme===1?'#ffcd926b':'#b96dc248','#da6ad500'));
+  const horizon=view.clip[view.clip.length-1];
+  if(last>0)rect(0,horizon-12,W,42,gradient(horizon-12,horizon+30,'#ff82a000',theme===1?'#ffcd926b':'#b96dc248','#da6ad500'));
  }
  return {draw:road};
 })();

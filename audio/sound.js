@@ -43,7 +43,7 @@ const Sound=(()=>{
   motor.frequency.setTargetAtTime(39+v*1.35+(v%19)*2.1+s[Race.boost]*26,t,.055);
   filter.frequency.setTargetAtTime(180+v*6,t,.08);
   amp.gain.setTargetAtTime(.095+v*.00058,t,.06);
-  air.gain.setTargetAtTime(.001*v+(s[Race.off]||s[Race.boost]?.22:0)+s[Race.hit]*.45,t,.04);
+  air.gain.setTargetAtTime(.001*v+(s[Race.off]||s[Race.boost]?.22:0)+s[Race.hit]*.45+s[Race.slide]*.35+s[Race.height]*.07,t,.04);
   // A short synthwave sequencer, scheduled ahead of the visual frame.
   if(next<t)next=t;
   while(next<t+.1){

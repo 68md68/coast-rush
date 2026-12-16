@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/logo.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="game/career.css">
+<link rel="stylesheet" href="game/tuning.css">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -42,6 +43,7 @@
   </div>
  </div>
  <footer><button id="help"><svg><use href="#gamepad"/></svg>Controls</button>
+ <button id="pace" aria-label="Toggle faster Pro rivals" title="Switch between Sport and Pro rivals">Rivals <span id="paceName">Sport</span><svg><use href="#arrow"/></svg></button>
  <div class="best"><svg><use href="#trophy"/></svg>Best time <strong id="record">--:--.--</strong></div></footer>
 </main>
 <div id="tools">
@@ -58,6 +60,7 @@
  <div class="boost"><svg><use href="#zap"/></svg>Nitro<div class="meter"><div id="fill"></div></div></div>
  <div id="callout"></div>
  <div id="notice"></div>
+ <div id="guide" hidden><span id="cue"></span><span id="target"></span></div>
  <div id="loot"><svg><use href="#coin"/></svg><span id="coins">0</span><span id="power"></span></div>
  <div id="touch">
   <button data-key="Left" aria-label="Left"><svg class="left"><use href="#arrow"/></svg></button>
@@ -70,6 +73,19 @@
 <dialog id="careerPanel" aria-labelledby="careerTitle">
  <header><h2 id="careerTitle"></h2><span class="money"><svg><use href="#coin"/></svg><span id="funds"></span></span><button id="exitCareer" aria-label="Close">X</button></header>
  <div id="careerBody"></div><p id="saveWarning" hidden>Storage unavailable. Progress lasts until you close this page.</p>
+</dialog>
+<dialog id="tuner" aria-labelledby="tuneHeading">
+ <form>
+  <h2 id="tuneHeading">Edit constants</h2>
+  <p>100% keeps the original setting. Custom races have separate best times.</p>
+  <div id="settings"></div>
+  <label class="remember"><input id="remember" type="checkbox">Remember after reload</label>
+  <div class="tuneActions">
+   <button id="defaults" type="button" class="secondary">Defaults</button>
+   <button id="discard" type="button" class="secondary">Cancel</button>
+   <button type="submit" class="primary">Apply</button>
+  </div>
+ </form>
 </dialog>
 <script src="tracks/catalog.js"></script>
 <script src="engine/engine.js"></script>
@@ -87,6 +103,7 @@
 <script src="game/challenges.js"></script>
 <script src="game/profile.js"></script>
 <script src="game/career.js"></script>
+<script src="game/tuning.js"></script>
 <script src="game/main.js"></script>
 </body>
 </html>
