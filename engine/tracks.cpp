@@ -5,7 +5,7 @@ int length,track;
 static Course sectors[128];
 extern "C" Course* courseBuffer(){return sectors;}
 
-void loadTrack(int count,int difficulty){
+void loadTrack(int count,int difficulty,int padSide){
  track=difficulty;
  length=0;
  float angle=0,grade=0;
@@ -20,5 +20,5 @@ void loadTrack(int count,int difficulty){
  }
  // Pads sit on alternating sides of the road, clear of the finish line.
  for(int p=285,n=0;p<length-80;p+=365,n++)
-  for(int j=p;j<p+12;j++)road[j].pad=(n+track)%2?.57f:-.57f;
+  for(int j=p;j<p+12;j++)road[j].pad=(n+padSide)%2?.57f:-.57f;
 }

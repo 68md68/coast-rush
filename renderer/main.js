@@ -3,13 +3,14 @@ const Renderer=(()=>{
  const {canvas,screen,rand,rect}=Pixels;
  const view={H:432};
  let scene,zoom=0,previousTime=0;
- function load(track){
+ function load(track,driver){
   Pixels.reseed(185);
   zoom=previousTime=0;
   view.theme=Tracks[track].theme;
+  view.items=Race.items();
   scene=Scenery.backdrop(view.theme);
   view.props=Scenery.makeProps(view.theme);
-  view.cars=CarArt.create();
+  view.cars=CarArt.create(driver);
   resize();
  }
  function resize(){
@@ -30,9 +31,24 @@ const Renderer=(()=>{
   for(let x=offset-1536;x<W;x+=1536)screen.drawImage(scene,round(x),0);
   Road.draw(s,center,view);
   Scenery.draw(s,center,t,view);
+  Biomes.weather(view.theme,t,W,H);
   Effects.player(s,center,t,focal,view);
   Effects.standings(s,W);
   if(s[Race.hit]>.5)rect(0,0,W,H,'#ff42341c');
  }
- return {load,draw,resize};
+ // Draw a small preview for each course without resetting the active simulation.
+ const postcards=new Map();
+ function preview(theme){
+  if(postcards.has(theme))return postcards.get(theme);
+  const sky=Scenery.backdrop(theme);
+  const props=Scenery.makeProps(theme);
+  const image=Pixels.bitmap(284,68,c=>{
+   c.drawImage(sky,0,48,580,164,0,0,284,68);
+   const prop=props.extra||[props.tree[0],props.rock,props.tower][theme];
+   for(const [x,w] of [[12,54],[46,27],[243,33],[275,58]])Pixels.sprite(prop,x,68,w);
+  });
+  postcards.set(theme,image);
+  return image;
+ }
+ return {load,draw,resize,preview};
 })();

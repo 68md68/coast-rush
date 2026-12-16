@@ -22,6 +22,10 @@ const Effects=(()=>{
    }
   }
   c.save();c.translate(x,y);c.rotate(steer*.028);
+  if(s[Race.shield]){
+   c.beginPath();c.ellipse(0,-w*.22,w*.56,w*.32,0,0,PI*2);
+   c.fillStyle='#39ffbb28';c.fill();c.lineWidth=2;c.strokeStyle='#7affa9';c.stroke();
+  }
   sprite(cars[7][frame],0,0,w);
   for(let side of [-1,1]){
    glow(side*w*.31,-w*.18,w*.17,s[Race.brake]?'#ff1000':'#ff1a225e');

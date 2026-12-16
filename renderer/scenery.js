@@ -2,6 +2,7 @@ const Scenery=(()=>{
  const {sin,cos,abs,min,max,round,floor,PI}=Math;
  const {bitmap,rect,poly,glow,gradient,sprite,rand}=Pixels;
  function backdrop(theme){
+  if(theme>=3)return Biomes.panorama(theme);
   const night=theme===2,day=theme===1;
   return bitmap(1536,432,c=>{
    rect(0,0,1536,432,gradient(0,183,...[
@@ -112,7 +113,7 @@ const Scenery=(()=>{
    }
    c.textAlign='center';c.font='20px Arcade,monospace';c.fillStyle='#ffdc5d';c.fillText('COAST RUSH',177,27);
   });
-  return {tree,signs,lamp,tower,rock,arch};
+  return {tree,signs,lamp,tower,rock,arch,extra:theme>=3?Biomes.prop(theme):null};
  }
  function scenery(s,center,t,view){
   const {rows,H,W,theme,props,cars}=view,c=Pixels.screen;
@@ -126,11 +127,11 @@ const Scenery=(()=>{
     if((pos<-w*1.7||pos>W+w*1.7)&&d>1)continue;
     let k=z+(side===1?0:12);
     if(k%24===0 && (theme===0 || k%120!==24)){
-     let tree=theme===0?props.tree[side>0?0:1]:theme===1?props.rock:props.tower;
+     let tree=props.extra || (theme===0?props.tree[side>0?0:1]:theme===1?props.rock:props.tower);
      let size=.87+.18*sin(k*7.7);
-     sprite(tree,x+side*w*(theme===0?1.58:1.94),y,w*(theme===0?1.32:1.55)*size);
+     sprite(tree,x+side*w*(theme===0?1.58:theme===5?1.63:1.94),y,w*(theme===0?1.32:theme===3?1:1.55)*size);
     }
-    if(z%40===0&&theme!==1){
+    if(z%40===0&&[0,2,5].includes(theme)){
      c.save();c.translate(pos,y);c.scale(side,1);sprite(props.lamp,-w*.082,0,w*.35);c.restore();
     }
     if(z%3===0)rect(pos-w*.025,y-w*.15,w*.05,w*.15,'#20122f');
@@ -145,6 +146,7 @@ const Scenery=(()=>{
      if(side*bend<-.004)sprite(props.signs[side<0?1:0],pos,y,w*.395);
     }
    }
+   Pickups.draw(s,view.items,z,x,y,w,t);
    if(z%s[Race.length]===0&&z>0)sprite(props.arch,x,y,w*2.35);
    for(let n=Race.cars;n<Race.charge;n+=4){
     const gap=s[n]-s[Race.distance];

@@ -17,17 +17,21 @@ struct State{
  float distance,x,speed,steer,nitro,boost,off,hit,clock,place,lap,done,
        length,heading,curve,brake,warning,lapTime,bestLap,drift;
  Car cars[grid];
- float charge;
+ float charge,coins,magnet,shield,powers,pads,hits;
 };
 extern State s;
 struct Row{float x,y,w,z,pad;};
-static_assert(sizeof(State)==49*sizeof(float) && sizeof(Row)==5*sizeof(float),
+static_assert(sizeof(State)==55*sizeof(float) && sizeof(Row)==5*sizeof(float),
               "Update the browser's shared memory views when changing these buffers");
 extern float cool,refill;
 extern bool locked;
 extern int lastPad;
+struct Setup { float topSpeed,grip,tank; };
+extern Setup vehicle;
 
-void loadTrack(int count,int difficulty);
+void placeItems(int variant);
+void collectItems(int before);
+void loadTrack(int count,int difficulty,int padSide);
 float movePlayer(int keys,int z);
 void moveOpponents(float dz);
 void resolveContact(Car& car,float previous,float gap);

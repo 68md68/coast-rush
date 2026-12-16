@@ -1,9 +1,6 @@
 // Run with Node.js. The module under test is the same one Chrome opens.
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const vm=require('node:vm');
-const source=file=>fs.readFileSync(require.resolve('../'+file),'utf8');
-const {Engine,Race}=vm.runInThisContext(source('tracks/catalog.js')+'\n'+source('engine/engine.js')+'\n'+source('engine/bridge.js')+'\n;({Engine,Race})');
+const {Engine,Race,Tracks}=require("./fixtures.cjs");
 const left=1,right=2,gas=4,brake=8,nitro=16;
 function ticks(mask,n){for(let i=0;i<n;i++)Engine.step(mask)}
 const state=Race.reset(0);
@@ -46,12 +43,14 @@ function race(track,center){
   assert(rows.every(Number.isFinite));
  }
  assert(s[Race.done]&&s[Race.lap]===2&&s[Race.bestLap]>0);
+ assert(s[Race.coins]>0 && s[Race.powers]>0);
+ assert.equal(s[Race.pads],pads);
  const time=s[Race.clock];ticks(gas,120);
  assert.equal(s[Race.clock],time);
  console.log('Track',track+1,center?'center':'wide','time',time.toFixed(2),'place',s[Race.place],'pads',pads);
  return {time,place:s[Race.place],pads};
 }
-for(let track=0;track<3;track++){
+for(let track=0;track<Tracks.length;track++){
  const result=race(track,false);
  assert.equal(result.place,1);
  assert(result.pads>0);

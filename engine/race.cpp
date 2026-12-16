@@ -1,12 +1,15 @@
 #include "race.h"
 
 State s;
+Setup vehicle;
 float cool,lapStart,refill;
 bool locked;
 int ticks,lastPad;
 extern "C" {
-State* reset(int count,int difficulty){
- loadTrack(count,difficulty);
+State* reset(int count,int difficulty,int variant,int padSide,float topSpeed,float grip,float tank){
+ loadTrack(count,difficulty,padSide);
+ placeItems(variant);
+ vehicle={topSpeed,grip,tank};
  s={};cool=lapStart=refill=0;locked=false;ticks=0;lastPad=-100;
  s.length=length;s.lap=1;s.nitro=1;s.place=grid+1;
  for(int i=0;i<grid;i++)
@@ -17,8 +20,10 @@ State* reset(int count,int difficulty){
 void step(int keys){
  if(s.done)return;
  s.clock=++ticks*dt;
- int z=wrap(int(s.distance));
+ int before=int(s.distance);
+ int z=wrap(before);
  float dz=movePlayer(keys,z);
+ collectItems(before);
  moveOpponents(dz);
  if(s.distance>=s.lap*length){
   s.lapTime=s.clock-lapStart;

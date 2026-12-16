@@ -7,9 +7,13 @@
 <title>Coast Rush • Arcade Racing</title>
 <link rel="icon" href="assets/logo.svg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="game/career.css">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="coin" viewBox="0 0 20 20"><path fill="#f5891e" d="M5 0H15V2H18V5H20V15H18V18H15V20H5V18H2V15H0V5H2V2H5Z"/><path fill="#ffdd45" d="M5 1H15V3H17V5H19V14H16V17H4V14H1V5H3V3H5Z"/><path fill="#d47314" d="M5 5H15V14H5Z"/><path fill="#fff9af" d="M8 4H11V13H8ZM3 4H6V7H3Z"/></symbol>
+ <symbol id="cart" viewBox="0 0 24 24"><path d="M1 2H6V5H23V9H21V13H19V15H8V17H20V19H5V15H6V12H4V7H3V5H1ZM7 20H10V23H7ZM16 20H19V23H16Z"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="M10 1H14V5H16V8H23V12H21V14H18V18H20V23H16V21H14V19H10V21H8V23H4V18H6V14H3V12H1V8H8V5H10Z"/></symbol>
  <symbol id="volume" viewBox="0 0 24 24"><path d="M1 9H5V7H8V5H11V3H13V21H11V19H8V17H5V15H1ZM15 8H17V10H19V14H17V16H15V14H16V10H15ZM18 4H20V6H22V9H24V15H22V18H20V20H18V17H20V14H21V10H20V7H18Z"/></symbol>
  <symbol id="muted" viewBox="0 0 24 24"><path d="M1 9H5V7H8V5H11V3H13V21H11V19H8V17H5V15H1ZM15 8H18V10H21V8H24V11H22V13H24V16H21V14H18V16H15V13H17V11H15Z"/></symbol>
  <symbol id="expand" viewBox="0 0 24 24"><path d="M2 2H10V5H5V10H2ZM14 2H22V10H19V5H14ZM2 14H5V19H10V22H2ZM19 14H22V22H14V19H19Z"/></symbol>
@@ -33,12 +37,15 @@
     <button id="choose" aria-label="Choose circuit"><svg><use href="#flag"/></svg><span id="trackName">Sunset Bay</span></button>
     <button id="next" aria-label="Next circuit"><svg><use href="#arrow"/></svg></button>
    </div>
+   <div id="career"><button id="shop" class="secondary"><svg><use href="#cart"/></svg>Shop</button>
+    <button id="goals" class="secondary"><svg><use href="#star"/></svg>Challenges</button></div>
   </div>
  </div>
  <footer><button id="help"><svg><use href="#gamepad"/></svg>Controls</button>
  <div class="best"><svg><use href="#trophy"/></svg>Best time <strong id="record">--:--.--</strong></div></footer>
 </main>
 <div id="tools">
+ <button id="wallet" aria-label="Open shop"><svg><use href="#coin"/></svg><span id="balance">0</span></button>
  <button id="sound" aria-label="Mute sound" title="Sound (M)"><svg><use href="#volume"/></svg></button>
  <button id="full" aria-label="Toggle fullscreen" title="Fullscreen (F)"><svg><use href="#expand"/></svg></button>
  <button id="stop" aria-label="Pause" title="Pause (Esc)" hidden><svg><use href="#pause"/></svg></button>
@@ -51,6 +58,7 @@
  <div class="boost"><svg><use href="#zap"/></svg>Nitro<div class="meter"><div id="fill"></div></div></div>
  <div id="callout"></div>
  <div id="notice"></div>
+ <div id="loot"><svg><use href="#coin"/></svg><span id="coins">0</span><span id="power"></span></div>
  <div id="touch">
   <button data-key="Left" aria-label="Left"><svg class="left"><use href="#arrow"/></svg></button>
   <button data-key="Right" aria-label="Right"><svg><use href="#arrow"/></svg></button>
@@ -59,16 +67,26 @@
  </div>
 </section>
 <dialog id="panel" aria-labelledby="heading"><h2 id="heading"></h2><div id="content"></div><div id="actions"></div></dialog>
+<dialog id="careerPanel" aria-labelledby="careerTitle">
+ <header><h2 id="careerTitle"></h2><span class="money"><svg><use href="#coin"/></svg><span id="funds"></span></span><button id="exitCareer" aria-label="Close">X</button></header>
+ <div id="careerBody"></div><p id="saveWarning" hidden>Storage unavailable. Progress lasts until you close this page.</p>
+</dialog>
 <script src="tracks/catalog.js"></script>
 <script src="engine/engine.js"></script>
 <script src="engine/bridge.js"></script>
 <script src="renderer/pixels.js"></script>
 <script src="renderer/cars.js"></script>
 <script src="renderer/road.js"></script>
+<script src="renderer/biomes.js"></script>
+<script src="renderer/pickups.js"></script>
 <script src="renderer/scenery.js"></script>
 <script src="renderer/effects.js"></script>
 <script src="renderer/main.js"></script>
 <script src="audio/sound.js"></script>
+<script src="game/garage.js"></script>
+<script src="game/challenges.js"></script>
+<script src="game/profile.js"></script>
+<script src="game/career.js"></script>
 <script src="game/main.js"></script>
 </body>
 </html>

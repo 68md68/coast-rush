@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 temp="$(mktemp -d)"
 trap 'rm -f "$temp/race.wasm"; rmdir "$temp"' EXIT
 "${ZIG:-zig}" c++ -target wasm32-freestanding -O3 -nostdlib -fno-exceptions -fno-rtti \
-  -Wl,--no-entry -Wl,--export=courseBuffer -Wl,--export=reset -Wl,--export=step -Wl,--export=project \
+  -Wl,--no-entry -Wl,--export=courseBuffer -Wl,--export=itemBuffer -Wl,--export=reset -Wl,--export=step -Wl,--export=project \
   -Wl,--strip-all engine/*.cpp -o "$temp/race.wasm"
 # Inline the module to keep the game double-clickable under file://.
 {

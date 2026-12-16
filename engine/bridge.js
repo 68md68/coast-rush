@@ -4,11 +4,13 @@ const Race=Object.freeze({
  distance:0, x:1, speed:2, steer:3, nitro:4, boost:5, off:6, hit:7,
  clock:8, place:9, lap:10, done:11, length:12, heading:13, curve:14,
  brake:15, warning:16, lapTime:17, bestLap:18, drift:19, cars:20, charge:48,
- reset(track){
+ coins:49,magnet:50,shield:51,powers:52,pads:53,hits:54,
+ items(){return new Float32Array(Engine.memory.buffer,Engine.itemBuffer(),4096*2)},
+ reset(track,{speed=72,grip=1,tank=1}={}){
   const {sectors,level}=Tracks[track];
   if(!sectors.length || sectors.length>128 || sectors.some(([len])=>!Number.isInteger(len) || len<1) || sectors.reduce((n,a)=>n+a[0],0)>4096)throw Error("Invalid track length");
   new Float32Array(Engine.memory.buffer,Engine.courseBuffer(),sectors.length*3).set(sectors.flat());
-  const ptr=Engine.reset(sectors.length,level);
-  return new Float32Array(Engine.memory.buffer,ptr,49);
+  const ptr=Engine.reset(sectors.length,level,track,Tracks[track].padSide??level,speed,grip*(Tracks[track].traction??1),tank);
+  return new Float32Array(Engine.memory.buffer,ptr,55);
  }
 });
