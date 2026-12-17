@@ -8,10 +8,10 @@ const stored=k=>{try{return localStorage.getItem('coast-rush-'+k)}catch{return n
 function save(k,v){try{localStorage.setItem('coast-rush-'+k,v)}catch{}}
 let pro=stored('pace')==='pro';
 // Keep the previous layouts' records intact and time the revised routes separately.
-let customRun=false;
+let customRun=false,flyer;
 function bestKey(){
  const custom=state==='menu'?Tuning.custom():customRun;
- return 'layout2-'+track+'-'+(pro?'pro':'sport')+(custom?'-custom':'');
+ return 'layout'+(Tracks[track].layout??2)+'-'+track+'-'+(pro?'pro':'sport')+(custom?'-custom':'');
 }
 function showPace(){
  $('pace').setAttribute('aria-pressed',String(pro));label('paceName',(pro?'Pro':'Sport')+(Tuning.custom()?' +':''));
@@ -80,6 +80,7 @@ function start(){
  const {car,setup}=Career.driver();
  customRun=Tuning.custom();
  state='count';s=Race.reset(track,setup,pro);
+ flyer=createFlyer(Tracks[track]);
  Renderer.load(track,car);
  $('menu').hidden=$('full').hidden=$('wallet').hidden=true;
  $('hud').hidden=$('world').hidden=$('stop').hidden=false;
@@ -105,7 +106,7 @@ function resume(){
 function finish(){
  if(state!=='race'||!s[Race.done])return;
  state='finish';clear();Sound.quiet();
- const prize=Career.finish(track,s);
+ const prize=Career.finish(track,s,flyer.complete);
  let best=Number(stored(bestKey())),record=!best||s[Race.clock]<best;
  if(record)save(bestKey(),s[Race.clock]);
  [392,494,587,784].forEach((f,i)=>Sound.tone(f,.4,'triangle',.42,i*.11));
@@ -149,6 +150,12 @@ function update(dt){
   Sound.tone(440,.36,'triangle',.48,0,1320);
  }
  if(shield&&!s[Race.shield])notice('Shield saved you',.8);
+ const event=flyer.update(s);
+ if(event==='armed')notice('Bay Flyer / Land center',1.25);
+ if(event==='complete'){
+  notice('Bay Flyer!',1.3);
+  Sound.tone(1046,.25,'triangle',.3,.14,1568);
+ }
  if(s[Race.place]<place&&s[Race.hit]<=0)Sound.tone(690,.13,'triangle',.17,0,1040);
  if(s[Race.lap]>lap){notice('Final lap',1.45);Sound.tone(825,.28)}
  Sound.drive(s);

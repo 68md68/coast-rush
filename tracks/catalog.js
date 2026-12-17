@@ -1,9 +1,16 @@
 // Sector = [length in metres, signed curvature, rise/run, optional takeoff offset].
 // Leave a straight landing area after each lip. The engine corrects net elevation.
 const Tracks=[
- {name:'Sunset Bay',difficulty:'Sport',level:0,theme:0,sectors:[
-  [135,0,0],[150,1.08,.085],[95,-.85,.13],[120,-1.65,-.04],[90,.72,-.145],
-  [150,1.78,-.075],[125,0,.135],[265,0,0,65],
+ {name:'Sunset Bay',difficulty:'Sport',level:0,theme:0,layout:3,
+  flyer:{pad:650,lip:930},
+  // Follow the left bend out to the right-hand pad, then cut back up the hill.
+  coinTrails:[
+   {from:640,start:585,spacing:20,lanes:[.06,.22,.44,.57]},
+   {from:790,start:770,spacing:21,lanes:[.28,.08,-.16,-.32]}
+  ],
+  sectors:[
+  [135,0,0],[150,1.08,.085],[95,-.85,.13],[120,-1.65,-.04],[60,1.16,-.145],
+  [70,-1.78,-.075],[105,0,.085],[130,1.21,.105],[265,0,0,65],
   [155,-1.19,-.12],[100,1.46,-.08],[115,-1.5,.075],[130,.6,.16],
   [145,1.92,-.04],[100,0,-.16],[130,-1.3,-.08],[130,0,.12],[260,0,0,60],
   [125,.96,-.105],[150,-1.85,.045],[96,.75,.03],[115,0,0]]},

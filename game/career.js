@@ -80,8 +80,8 @@ const Career=(()=>{
     </article>`;
   }).join('')+'</div><p>Each reward is paid once, automatically at the finish line.</p>';
  }
- function finish(track,s){
-  const summary=profile.finish(track,s);
+ function finish(track,s,flyer){
+  const summary=profile.finish(track,s,flyer);
   refresh();
   return summary;
  }

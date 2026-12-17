@@ -11,7 +11,7 @@ const createProfile=storage=>{
   visited:known(saved.visited,courses),conquered:known(saved.conquered,courses),
   claimed:known(saved.claimed,Challenges.map(c=>c.id))
  };
- for(const stat of ['balance','races','wins','mostCoins','powers','pads','clean'])data[stat]=count(saved[stat]);
+ for(const stat of ['balance','races','wins','mostCoins','powers','pads','clean','flyer'])data[stat]=count(saved[stat]);
  for(const {id} of cars){
   const levels=saved.owned?.[id];
   if(Array.isArray(levels))data.owned[id]=Garage.parts.map((_,i)=>Math.min(prices.length,count(levels[i])));
@@ -44,10 +44,11 @@ const createProfile=storage=>{
   const car=cars.find(c=>c.id===data.equipped);
   return {car,setup:setup(car,data.owned[car.id])};
  }
- function finish(track,s){
+ function finish(track,s,flyer=false){
   if(!s[Race.done])return null;
   const name=Tracks[track].name,place=s[Race.place],coins=s[Race.coins];
   data.races++;
+  if(Tracks[track].flyer&&flyer)data.flyer=1;
   data.pads+=s[Race.pads];data.powers+=s[Race.powers];
   data.mostCoins=Math.max(coins,data.mostCoins);
   if(!s[Race.hits])data.clean++;

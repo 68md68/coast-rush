@@ -23,6 +23,8 @@ The sign above the road points toward the next bend and gives a target speed in 
 
 Yellow chevrons mark a jump. Approach at 130 km/h or more. Line up before takeoff because steering is limited in the air. Landing in the center lane gives you speed and nitro. Landing near the guardrail costs speed.
 
+**Bay Flyer** pays 55 coins once. On Sunset Bay, follow the coins to the right as you exit the downhill left turn. Hit the second blue pad, steer back toward the center on the climb and land the first jump in the green lane. You can try again on lap two. Finish the race to collect the reward.
+
 Choose **Rivals** on the title screen to switch between Sport and Pro. Sport is balanced for the starter car. Pro is for upgraded cars. Rivals brake for the road ahead and follow their own pace independently of your position.
 
 ## Editing constants
@@ -70,6 +72,7 @@ Run the test suites from the repository root with Node.js. No package install is
 node tests/race.cjs
 node tests/career.cjs
 node tests/tuning.cjs
+node tests/flyer.cjs
 ```
 
-The suites compare driving strategies on all six courses and check pickups, collisions, spending limits, persistence, one-time rewards, jumps and changes to the live simulation.
+The suites compare driving strategies on all six courses and check pickups, collisions, spending limits, persistence, one-time rewards, jumps and changes to the live simulation. The Bay Flyer test compares both lines on each lap with full and nearly empty nitro tanks.

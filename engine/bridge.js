@@ -9,7 +9,7 @@ const Race=Object.freeze({
  ramps(){return new Float32Array(Engine.memory.buffer,Engine.rampBuffer(),4096)},
  items(){return new Float32Array(Engine.memory.buffer,Engine.itemBuffer(),4096*2)},
  reset(track,{speed=72,grip=1,tank=1}={},pro=false){
-  const {sectors,level}=Tracks[track];
+  const {sectors,level,coinTrails=[]}=Tracks[track];
   if(!sectors.length || sectors.length>128 || sectors.reduce((n,a)=>n+a[0],0)>4096)throw Error("Invalid track length");
   for(const [len,bend,grade,lip=0] of sectors){
    if(!Number.isInteger(len)||len<1||!Number.isFinite(bend)||!Number.isFinite(grade))throw Error("Invalid sector");
@@ -17,6 +17,24 @@ const Race=Object.freeze({
   }
   new Float32Array(Engine.memory.buffer,Engine.courseBuffer(),sectors.length*4).set(sectors.flatMap(([n,c,g,lip=0])=>[n,c,g,lip]));
   const ptr=Engine.reset(sectors.length,level,track,Tracks[track].padSide??level,speed,grip*(Tracks[track].traction??1),tank,+pro);
-  return new Float32Array(Engine.memory.buffer,ptr,72);
+  const state=new Float32Array(Engine.memory.buffer,ptr,72);
+  // Both collection and drawing use this table. Relocate existing coin rows
+  // once at reset so authored lines repeat every lap without adding currency.
+  const items=Race.items();
+  for(const {from,start,spacing,lanes} of coinTrails){
+   for(let j=0;j<lanes.length;j++){
+    const i=2*(from+j*15);
+    if(items[i]!==1)throw Error('Missing source coin');
+    items[i]=items[i+1]=0;
+   }
+   lanes.forEach((lane,j)=>{
+    const z=start+j*spacing;
+    if(!Number.isInteger(z)||z<0||z>=state[Race.length]||items[z*2]||
+       !Number.isFinite(lane)||Math.abs(lane)>1)throw Error('Invalid coin trail');
+    items[z*2]=1;
+    items[z*2+1]=lane;
+   });
+  }
+  return state;
  }
 });
